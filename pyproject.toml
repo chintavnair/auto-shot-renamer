@@ -3,7 +3,12 @@ name = "shotrename"
 version = "0.1.0"
 description = "Rename takes to SceneXX_ShotYY_TakeZZ by listening for the slate."
 requires-python = ">=3.12,<3.13"
-dependencies = ["faster-whisper", "tkinterdnd2"]
+dependencies = [
+  "faster-whisper",
+  "tkinterdnd2",
+  # onnxruntime 1.24+ has no Intel Mac wheels; lift this cap when Intel Macs no longer matter
+  "onnxruntime<1.24; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
 
 [project.scripts]
 shotrename = "shotrename:main"

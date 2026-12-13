@@ -4,6 +4,7 @@ on: workflow_dispatch  # run by hand from the Actions tab
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         # shortcut: runner labels change over time, update them if a job says the image is gone
         include:
