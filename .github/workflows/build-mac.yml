@@ -1,0 +1,21 @@
+name: Build Mac app
+on: workflow_dispatch  # run by hand from the Actions tab
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        # shortcut: runner labels change over time, update them if a job says the image is gone
+        include:
+          - {os: macos-latest, name: apple-silicon}
+          - {os: macos-15-intel, name: intel}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.12
+      - run: sh build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShotRenamer-mac-${{ matrix.name }}
+          path: dist/ShotRenamer-mac.zip

@@ -1,0 +1,22 @@
+[project]
+name = "shotrename"
+version = "0.1.0"
+description = "Rename takes to SceneXX_ShotYY_TakeZZ by listening for the slate."
+requires-python = ">=3.12,<3.13"
+dependencies = ["faster-whisper", "tkinterdnd2"]
+
+[project.scripts]
+shotrename = "shotrename:main"
+
+[project.gui-scripts]
+shotrename-gui = "gui:main"
+
+[dependency-groups]
+dev = ["pytest", "pyinstaller"]
+
+[tool.setuptools]
+py-modules = ["shotrename", "gui"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
